@@ -1,0 +1,7 @@
+.DS_Store
+referee-local-macos-arm64
+__pycache__/
+*.pyc
+.dart_tool/
+build/
+.env
