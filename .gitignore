@@ -1,7 +1,39 @@
+# macOS
 .DS_Store
-referee-local-macos-arm64
+.AppleDouble
+.LSOverride
+
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Dart / Flutter
 .dart_tool/
+.packages
+.pub-cache/
 build/
+
+# Environment and secrets
 .env
+.env.*
+!.env.example
+
+# Local referee binary
+referee-local-macos-arm64
+
+# Local reports and handover documents
+AUDIT_REPORT.md
+BENCHMARKS.md
+IMPLEMENTATION_PROGRESS.md
+INTEGRATION_CONTRACT.md
+INTEGRATION_CONTRACTS.md
+NAZIA_HANDOVER.md
+PROFILE_REPORT.md
+TESTING_REPORT.md
+BENCHMARK_REPORT.md
