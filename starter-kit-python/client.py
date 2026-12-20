@@ -1,4 +1,7 @@
-import os, random, sys, time
+import os, sys, time
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from nazia_ai.search.search_engine import choose_move as engine_choose_move
 import requests
 
 URL = os.environ.get("REFEREE_URL", "http://localhost:7070/api/v1")
@@ -8,8 +11,11 @@ http.headers["Authorization"] = f"Bearer {TOKEN}"
 
 
 def choose_move(turn, budget_ms):
-    """Replace with your minimax + alpha-beta. Return within budget_ms."""
-    return random.choice(turn["legal_moves"])   # only present in debug games
+    """Search the referee position; debug legal_moves are not required."""
+    # The public engine applies its own 1.5 s cap and 100 ms return reserve.
+    budget = max(0, int(budget_ms))
+    move, info = engine_choose_move(turn, budget_ms=budget, max_depth=7)
+    return move, info
 
 
 def call(method, path, body=None):
@@ -35,8 +41,7 @@ while True:
     if status != 200 or t.get("status") != "your_turn":
         time.sleep(t.get("retry_after_ms", 1000) / 1000)
         continue
-    move = choose_move(t, t["time_left_ms"] - 1000)
-    status, r = call("POST", "/move", {"turn_id": t["turn_id"], "move": move,
-                                       "info": {"depth": 0, "nodes": 0}})
+    move, info = choose_move(t, t["time_left_ms"])
+    status, r = call("POST", "/move", {"turn_id": t["turn_id"], "move": move, "info": info})
     if status != 200:
         print("rejected:", r["error"]["code"], r["error"]["message"])
