@@ -1,5 +1,7 @@
 """Move-ordering bridge; fallback preserves legal generator order."""
-_external=None
+from afroza_ai.ordering import order_moves as _afroza_order_moves
+
+_external=_afroza_order_moves
 
 def register_orderer(function):
     global _external;_external=function
